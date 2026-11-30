@@ -21,7 +21,12 @@ export default function DataArea() {
   const allRows: MemberRow[] = members.flatMap((member) => member.roles.map((r) => ({ member, role: r })))
 
   const rows = isSearching
-    ? allRows.filter(({ member }) => member.full_name.toLowerCase().includes(query))
+    ? allRows.filter(
+        ({ member }) =>
+          member.full_name.toLowerCase().includes(query) ||
+          member.phone_number.toLocaleLowerCase().includes(query) ||
+          member.email.toLocaleLowerCase().includes(search)
+      )
     : allRows.filter(
         ({ role: entry }) => (role === "All roles" || entry.role === role) && (semester === "All semesters" || entry.period === semester)
       )
