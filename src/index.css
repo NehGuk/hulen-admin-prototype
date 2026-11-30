@@ -25,6 +25,7 @@
   h1 {
     @apply font-hulen text-big;
   }
+
   button {
     @apply cursor-pointer;
   }
