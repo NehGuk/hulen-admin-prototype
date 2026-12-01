@@ -17,7 +17,6 @@ export default function DataArea() {
   const query = search.trim().toLowerCase()
   const isSearching = query !== ""
 
-  // Every role entry of every member
   const allRows: MemberRow[] = members.flatMap((member) => member.roles.map((r) => ({ member, role: r })))
 
   const rows = isSearching
@@ -25,18 +24,12 @@ export default function DataArea() {
         ({ member }) =>
           member.full_name.toLowerCase().includes(query) ||
           member.phone_number.toLocaleLowerCase().includes(query) ||
-          member.email.toLocaleLowerCase().includes(search)
+          member.email.toLocaleLowerCase().includes(query) ||
+          member.roles.some((role) => role.period.toLowerCase().includes(query))
       )
     : allRows.filter(
         ({ role: entry }) => (role === "All roles" || entry.role === role) && (semester === "All semesters" || entry.period === semester)
       )
-
-  // One row for every role entry that matches BOTH filters
-  /* const rows: MemberRow[] = members.flatMap((member) =>
-    member.roles
-      .filter((r) => (role === "All roles" || r.role === role) && (semester === "All semesters" || r.period === semester))
-      .map((r) => ({ member, role: r }))
-  ) */
 
   return (
     <section className="p-3">
