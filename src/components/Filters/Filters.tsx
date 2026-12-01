@@ -20,10 +20,11 @@ export default function Filters({ role, onRoleChange, semester, onSemesterChange
           Role
         </label>
         <select
+          disabled={search !== ""}
           id="role"
           value={role}
           onChange={(e) => onRoleChange(e.target.value as RoleFilter)}
-          className="text-base md:text-lg w-full min-w-0 border-2 border-white/50 rounded-none appearance-none bg-dark px-3 py-3 text-white focus:border-hulen-yellow focus:outline-none"
+          className={`text-base md:text-lg w-full min-w-0 border-2 rounded-none appearance-none bg-dark px-3 py-3 focus:border-hulen-yellow focus:outline-none ${search === "" ? "border-white/50 text-white" : "border-white/10 text-white/30"}`}
         >
           <option value="All roles">All roles</option>
           {ROLES.map((r) => (
@@ -37,10 +38,11 @@ export default function Filters({ role, onRoleChange, semester, onSemesterChange
           Semester
         </label>
         <select
+          disabled={search !== ""}
           id="semester"
           value={semester}
           onChange={(e) => onSemesterChange(e.target.value as SemesterFilter)}
-          className="text-base md:text-lg w-full min-w-0 border-2 border-white/50 rounded-none appearance-none bg-dark px-3 py-3 text-white focus:border-hulen-yellow focus:outline-none"
+          className={`text-base md:text-lg w-full min-w-0 border-2 rounded-none appearance-none bg-dark px-3 py-3 focus:border-hulen-yellow focus:outline-none ${search === "" ? "border-white/50 text-white" : "border-white/10 text-white/30"}`}
         >
           <option value="All semesters">All semesters</option>
           {SEMESTERS.map((s) => (
