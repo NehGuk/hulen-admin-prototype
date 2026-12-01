@@ -22,11 +22,11 @@ export default function Filters({ role, onRoleChange, semester, onSemesterChange
         <select
           disabled={search !== ""}
           id="role"
-          value={role}
+          value={search !== "" ? "All roles" : role}
           onChange={(e) => onRoleChange(e.target.value as RoleFilter)}
           className={`text-base md:text-lg w-full min-w-0 border-2 rounded-none appearance-none bg-dark px-3 py-3 focus:border-hulen-yellow focus:outline-none ${search === "" ? "border-white/50 text-white" : "border-white/10 text-white/30"}`}
         >
-          <option value="All roles">All roles</option>
+          <option value="All roles">{search !== "" ? "..." : "All roles"}</option>
           {ROLES.map((r) => (
             <option key={r} value={r}>
               {r}
@@ -40,11 +40,11 @@ export default function Filters({ role, onRoleChange, semester, onSemesterChange
         <select
           disabled={search !== ""}
           id="semester"
-          value={semester}
+          value={search !== "" ? "All semesters" : semester}
           onChange={(e) => onSemesterChange(e.target.value as SemesterFilter)}
           className={`text-base md:text-lg w-full min-w-0 border-2 rounded-none appearance-none bg-dark px-3 py-3 focus:border-hulen-yellow focus:outline-none ${search === "" ? "border-white/50 text-white" : "border-white/10 text-white/30"}`}
         >
-          <option value="All semesters">All semesters</option>
+          <option value="All semesters">{search !== "" ? "..." : "All semesters"}</option>
           {SEMESTERS.map((s) => (
             <option key={s} value={s}>
               {formatPeriod(s)}
