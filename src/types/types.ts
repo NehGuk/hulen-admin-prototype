@@ -33,9 +33,14 @@ export type SemesterFilter = Period | "All semesters"
 export type Role = {
   period: Period
   role: RoleName
+  is_team_leader: boolean
+  is_call_attendant: boolean
+  active_contract: boolean
+  contract_path: string | null
 }
 
 export type Member = {
+  id: string // uuid
   full_name: string
   email: string
   phone_number: string
@@ -44,10 +49,6 @@ export type Member = {
   postal_code: string
   city: string
   date_of_birth: string
-  active_contract: boolean
-  contract_path: string | null
-  is_call_attendant: boolean
-  is_team_leader: boolean
   roles: Role[] // newest first
   points: number
   dugnads: Period[] // newest first

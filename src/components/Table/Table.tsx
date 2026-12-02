@@ -41,26 +41,26 @@ export default function Table({ rows }: TableProps) {
         </thead>
         <tbody>
           {sortedRows.map(({ member: m, role: r }) => (
-            <tr key={`${m.email}-${r.period}-${r.role}`} className="border-b border-white/5 hover:bg-white/5">
+            <tr key={`${m.id}-${r.period}-${r.role}`} className="border-b border-white/5 hover:bg-white/5">
               <td className="py-4 md:py-2 pl-3 pr-5 whitespace-nowrap">{r.role}</td>
               <td className="pl-3 pr-5 whitespace-nowrap">{formatPeriod(r.period)}</td>
               <td
-                className={`pl-3 pr-5 whitespace-nowrap transition-transform duration-200 hover:underline underline-offset-3 cursor-pointer ${m.is_team_leader ? "text-deep-yellow font-medium" : ""}`}
+                className={`pl-3 pr-5 whitespace-nowrap transition-transform duration-200 hover:underline underline-offset-3 cursor-pointer ${r.is_team_leader ? "text-deep-yellow font-medium" : ""}`}
               >
                 {m.full_name}
               </td>
               <td className="pl-3 pr-5 whitespace-nowrap">{m.email}</td>
               <td className="pl-3 pr-5 whitespace-nowrap">{m.phone_number}</td>
               <td className="pl-3 pr-5 whitespace-nowrap text-deep-yellow">
-                {m.is_team_leader && <Check size={20} className="text-deep-yellow" strokeWidth={1} />}
+                {r.is_team_leader && <Check size={20} className="text-deep-yellow" strokeWidth={1} />}
               </td>
-              <td className="pl-3 pr-5 whitespace-nowrap">{m.active_contract ? "Yep" : "Nope"}</td>
+              <td className="pl-3 pr-5 whitespace-nowrap">{r.active_contract ? "Yep" : "Nope"}</td>
               <td className="pl-3 pr-5 whitespace-nowrap">
                 <a href="/sample-contract-models/contract-sample.pdf" target="_blank">
                   <FileText
                     size={18}
                     strokeWidth={1}
-                    className={`${m.active_contract ? "text-white hover:text-deep-yellow" : "text-white/50 hover:text-deep-yellow"}`}
+                    className={`${r.active_contract ? "text-white hover:text-deep-yellow" : "text-white/50 hover:text-deep-yellow"}`}
                   />
                 </a>
               </td>
