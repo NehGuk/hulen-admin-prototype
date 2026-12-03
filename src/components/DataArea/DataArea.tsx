@@ -21,11 +21,13 @@ export default function DataArea() {
 
   const rows = isSearching
     ? allRows.filter(
-        ({ member }) =>
+        ({ member, role: entry }) =>
           member.full_name.toLowerCase().includes(query) ||
-          member.phone_number.toLocaleLowerCase().includes(query) ||
-          member.email.toLocaleLowerCase().includes(query) ||
-          member.roles.some((role) => role.period.toLowerCase().includes(query))
+          member.phone_number.toLowerCase().includes(query) ||
+          member.email.toLowerCase().includes(query) ||
+          entry.role.toLowerCase().includes(query) ||
+          entry.period.toLowerCase().includes(query) ||
+          (query === "!tl" && entry.is_team_leader)
       )
     : allRows.filter(
         ({ role: entry }) => (role === "All roles" || entry.role === role) && (semester === "All semesters" || entry.period === semester)
@@ -39,7 +41,7 @@ export default function DataArea() {
         semester={semester}
         onSemesterChange={setSemester}
         search={search}
-        onSearchChange={setSearch}
+        onSearchChange={(value) => setSearch(value.trimStart())}
       />
       <Table rows={rows} />
     </section>
